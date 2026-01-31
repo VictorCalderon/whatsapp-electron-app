@@ -1,0 +1,72 @@
+{
+  "name": "whatsapp-electron",
+  "version": "1.0.0",
+  "description": "A WhatsApp Web wrapper built with Electron for Ubuntu",
+  "main": "src/main.js",
+  "author": "Victor",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "build": "electron-builder --linux",
+    "build:deb": "electron-builder --linux deb",
+    "build:appimage": "electron-builder --linux AppImage",
+    "generate-icons": "bash scripts/generate-icons.sh",
+    "install-local": "bash scripts/install-local.sh",
+    "uninstall-local": "bash scripts/uninstall-local.sh",
+    "postinstall": "bash scripts/generate-icons.sh || true"
+  },
+  "build": {
+    "appId": "com.whatsapp.electron",
+    "productName": "WhatsApp",
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Network;InstantMessaging;Chat",
+      "icon": "src/assets",
+      "desktop": {
+        "entry": {
+          "Name": "WhatsApp",
+          "Comment": "WhatsApp Desktop",
+          "Keywords": "whatsapp;chat;messaging;",
+          "StartupWMClass": "whatsapp-electron"
+        }
+      },
+      "executableName": "whatsapp-electron"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1"
+      ]
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "src/assets"
+    },
+    "files": [
+      "src/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^40.1.0",
+    "electron-builder": "^26.6.0"
+  }
+}
