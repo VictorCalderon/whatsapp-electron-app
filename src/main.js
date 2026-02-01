@@ -11,6 +11,38 @@ const WHATSAPP_URL = 'https://web.whatsapp.com';
 // User agent to mimic Chrome on Linux (prevents WhatsApp from blocking)
 const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
+function createAppMenu() {
+  // Electron's default zoom shortcuts (Ctrl+Plus/Minus/0) are provided by menu roles.
+  // Even if the menu bar is hidden, setting an application menu registers the
+  // accelerators so zoom works like a regular browser.
+  const template = [
+    {
+      label: 'File',
+      submenu: [{ role: 'quit' }]
+    },
+    {
+      label: 'View',
+      submenu: [
+        { role: 'reload' },
+        { role: 'forceReload' },
+        { role: 'toggleDevTools' },
+        { type: 'separator' },
+        { role: 'resetZoom' },
+        { role: 'zoomIn' },
+        { role: 'zoomOut' },
+        { type: 'separator' },
+        { role: 'togglefullscreen' }
+      ]
+    },
+    {
+      label: 'Window',
+      submenu: [{ role: 'minimize' }, { role: 'close' }]
+    }
+  ];
+
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
 function createWindow() {
   // Create the browser window
   mainWindow = new BrowserWindow({
@@ -173,6 +205,7 @@ if (!gotTheLock) {
   // App ready
   app.whenReady().then(() => {
     setupPermissions();
+    createAppMenu();
     createWindow();
     createTray();
   });
