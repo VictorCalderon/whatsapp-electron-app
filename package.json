@@ -7,9 +7,9 @@
   "license": "MIT",
   "scripts": {
     "start": "electron . --no-sandbox",
-    "build": "electron-builder --linux",
-    "build:deb": "electron-builder --linux deb",
-    "build:appimage": "electron-builder --linux AppImage",
+    "build": "electron-builder --linux --publish never",
+    "build:deb": "electron-builder --linux deb --publish never",
+    "build:appimage": "electron-builder --linux AppImage --publish never",
     "generate-icons": "bash scripts/generate-icons.sh",
     "install-local": "bash scripts/install-local.sh",
     "uninstall-local": "bash scripts/uninstall-local.sh",
